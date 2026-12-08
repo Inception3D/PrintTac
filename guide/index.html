@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build a PrintTac tactile UMI gripper: bill of materials, fingertip assembly, and calibration.">
+<title>PrintTac · Hardware Guide</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235640cb'/%3E%3Cpath d='M9 23V9h8a5 5 0 0 1 0 10h-4v4M13 13v2h4a1 1 0 0 0 0-2z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="guide.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+<a class="brand" href="#overview"><span class="mark" aria-hidden="true">P</span>PrintTac <span class="brand-divider">/</span><span class="brand-sub">Hardware Guide</span></a>
+<nav aria-label="Project links"><a href="https://peppasaur.github.io/PrintTac/" target="_blank" rel="noopener">Project page</a><a href="https://github.com/pigwu/printtac-capture" target="_blank" rel="noopener">Collection code <span aria-hidden="true">↗</span></a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<p class="nav-label">BUILD GUIDE <span>EN</span></p>
+<nav aria-label="Guide chapters" class="chapters">
+<a href="#overview" class="active"><span>00</span>Overview</a>
+<a href="#bom"><span>01</span>Parts &amp; tools</a>
+<a href="#assembly"><span>02</span>Fingertip assembly</a>
+<a href="#calibration"><span>03</span>Gripper calibration</a>
+</nav>
+<div class="sidebar-note"><strong>Build. Connect. Record.</strong><p>Validate one fingertip before assembling the two-finger gripper and connecting your phone.</p></div>
+</aside>
+<main id="main">
+<section id="overview" class="overview">
+<div class="eyebrow">BUILD DOCUMENTATION <span>PRINTTAC + UMI</span></div>
+<h1>PrintTac Hardware Guide</h1>
+<p class="intro">Build a tactile UMI gripper.</p>
+<p class="lead">Assemble modular tactile fingertips with a printed PETG flexure and a magnetometer array. Connect them to an iPhone to record touch, vision, and pose in a portable demonstration system.</p>
+<div class="actions"><a class="button primary" href="#bom">Bill of materials</a><a class="button" href="#assembly">Assembly instructions</a></div>
+<div class="facts"><span><b>5 × 3-axis</b>magnetometers per finger</span><span><b>PETG + PLA</b>flexure and contact tip</span><span><b>iPhone hotspot</b>untethered local recording</span></div>
+<figure class="overview-figure"><img src="assets/teaser.jpg" width="2344" height="816" alt="PrintTac system overview: iPhone-equipped UMI gripper, modular tactile fingertip, and contact-rich tasks"><figcaption><span>System overview</span>Portable collection, modular sensing, and manipulation tasks. Image from the PrintTac project page.</figcaption></figure>
+<div class="notice"><span class="notice-icon" aria-hidden="true">i</span><div><strong>Before you build: match the hardware revision</strong><p>This guide combines public PrintTac materials with the current PrintTac Capture implementation. The available materials do not include a complete CAD package, magnet dimensions, fastener specifications, print profiles, or board firmware. These items are marked as pending below. Obtain the matching design files before purchasing parts, printing, or flashing boards.</p></div></div>
+<div class="flow" aria-label="Build sequence"><div><small>BUILD</small><strong>Print &amp; assemble</strong><p>Flexure · magnets · contact tip</p></div><div><small>CONNECT</small><strong>Pair with your phone</strong><p>Sensor board · ESP32 · Wi-Fi</p></div><div><small>RECORD</small><strong>Validate &amp; capture</strong><p>Touch · aperture · pose</p></div></div>
+</section>
+<section id="bom">
+<div class="section-heading"><span class="section-number">01</span><div><p class="eyebrow">BILL OF MATERIALS</p><h2>Parts &amp; tools</h2></div></div>
+<p>The quantities below describe a two-finger handheld gripper with independent sensing on each finger. Use the released CAD and BOM to determine magnet and fastener quantities.</p>
+<p class="subtle">Links below identify specific products from manufacturers or distributors. Candidate parts still need validation with the matching PrintTac CAD and wiring. Check the selected variant, shipping region, and availability before ordering.</p>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Qty.</th><th>Purpose / requirement</th></tr></thead><tbody>
+<tr><td><strong>eFlesh Magnetometer Board</strong><small>Five-chip sensing core</small><small><a href="https://shop.wowrobo.com/products/eflesh-magnetometer-board" target="_blank" rel="noopener">Buy from WowRobo ↗</a></small></td><td>2</td><td>Five three-axis magnetic readings per finger. Use the matching sensor-board wiring and firmware.</td></tr>
+<tr><td><strong>Adafruit QT Py ESP32-S3 with STEMMA QT</strong><small>Wireless controller · Product ID 5426</small><small><a href="https://www.adafruit.com/product/5426" target="_blank" rel="noopener">Buy from Adafruit ↗</a></small></td><td>2</td><td>8 MB Flash, no PSRAM. Reads magnetic data and sends it to the phone. Use the matching sensor-board wiring and firmware.</td></tr>
+<tr><td><strong>Sensor-to-controller wiring</strong><small><a href="https://www.adafruit.com/product/4210" target="_blank" rel="noopener">Candidate: 100 mm STEMMA QT cable ↗</a></small><small><a href="https://www.adafruit.com/product/2003" target="_blank" rel="noopener">Adafruit 2003 silicone wire · 30 AWG, 2 m, black ↗</a></small></td><td>2 sets</td><td>One connection per finger. The QT Py connector uses 4-pin JST-SH at 1.0 mm pitch. Confirm the eFlesh connector and pinout before selecting a cable or making a harness. Adafruit 2003 is unconnectorized, stranded-core silicone wire for a custom harness; choose wire gauge for the actual load.</td></tr>
+<tr><td><strong>PETG compliant flexure</strong><small>Printed structure</small><small><a href="https://www.amazon.com/dp/B0GSZVCW9J" target="_blank" rel="noopener">Candidate: COMTREE Bamboo PETG Basic · white, 1.75 mm, 1 kg · Amazon ↗</a></small></td><td>2</td><td>Use identical CAD, material, and print settings for both fingers. Candidate filament: 1.75 mm, 1 kg. Validate its mechanical response and print profile.</td></tr>
+<tr><td><strong>PLA contact tip</strong><small>Replaceable interface</small><small><a href="https://overture3d.com/products/overture-pla" target="_blank" rel="noopener">Candidate: OVERTURE High Speed PLA · official store ↗</a></small></td><td>2</td><td>Select a flat wiping pad or a pointed grasping tip for your task. Candidate filament: 1.75 mm, 1 kg. Validate the material and print profile.</td></tr>
+<tr><td><strong>Cylindrical neodymium magnets</strong><small>Purchase link pending magnet specifications</small></td><td>Per CAD</td><td>Seated behind the rigid contact plate. Confirm diameter, thickness, grade, magnetization direction, and quantity from the design.</td></tr>
+<tr><td><strong>Screws &amp; nuts</strong><small><a href="https://www.dfrobot.com/product-2023.html" target="_blank" rel="noopener">Candidate: DFRobot FIT0665 · M2, 320-piece kit ↗</a></small><small><a href="https://www.dfrobot.com/product-699.html" target="_blank" rel="noopener">Candidate: DFRobot FIT0224 · M3/M4 mounting kit ↗</a></small></td><td>Per CAD</td><td>Match thread size, length, head type, material, and quantity to each CAD joint before buying. FIT0665 includes M2 screws, nuts, and standoffs; its page does not specify screw length. FIT0224 includes M3 Phillips truss screws in 6, 8, 10, and 12 mm lengths, plus other hardware. These are candidate assortments; check magnetic interference near the sensing stack.</td></tr>
+<tr><td><strong>Heat-set threaded inserts</strong><small><a href="https://www.ruthex.de/en/products/ruthex-gewindeeinsatz-m2-m3-m4-m5-sortimentskasten-70-100-50-50-stuck" target="_blank" rel="noopener">Candidate: ruthex M2/M3/M4/M5 brass inserts · 270 pieces ↗</a></small></td><td>If required</td><td>Use only where the PrintTac CAD specifies inserts. Match thread size, outer diameter, and length to the printed pockets; the linked kit contains multiple sizes.</td></tr>
+<tr><td><strong>Grip tape</strong><small><a href="https://www.digikey.com/en/products/detail/3m/TB641-1-X15/7671438" target="_blank" rel="noopener">3M TB641 · black, 1 in × 15 ft · DigiKey ↗</a></small></td><td>Optional</td><td>Optional grip surface. Check stock and supplier lead time for the linked roll. Applying it to a contact tip changes friction and contact geometry; recheck the task-specific behavior after fitting it.</td></tr>
+<tr><td><strong>Printed gripper chassis &amp; phone mount</strong></td><td>1 set</td><td>Use the matching PrintTac design to hold both fingers and the phone. Check mounting clearances and cable routing throughout the opening range.</td></tr>
+<tr><td><strong>ARKit-compatible iPhone</strong></td><td>1</td><td>The current ultrawide ArUco path requires a compatible iPhone Pro and iOS version. Verify on the actual device.</td></tr>
+</tbody></table></div>
+<h3>3D print files</h3>
+<p>These <code>.3mf</code> files are the printable parts for this build. Open each file in a slicer. Print both flexures with the same material and settings.</p>
+<div class="table-wrap"><table><thead><tr><th>Print file</th><th>Qty.</th><th>Part</th></tr></thead><tbody>
+<tr><td><strong>Contact face</strong><small><a href="prints/face.3mf" download>face.3mf</a></small></td><td>1</td><td>Printed contact face.</td></tr>
+<tr><td><strong>iPhone mount</strong><small><a href="prints/iphone1.3mf" download>iphone1.3mf</a></small></td><td>1</td><td>Phone mount. Model name: UMIFT iPhone mount.</td></tr>
+<tr><td><strong>Left UMI arm</strong><small><a href="prints/umi_arm_left.3mf" download>umi_arm_left.3mf</a></small></td><td>1</td><td>Left arm of the gripper chassis.</td></tr>
+<tr><td><strong>Right UMI arm</strong><small><a href="prints/umi_arm_right.3mf" download>umi_arm_right.3mf</a></small></td><td>1</td><td>Right arm of the gripper chassis.</td></tr>
+<tr><td><strong>Compliant flexure</strong><small><a href="prints/spring.3mf" download>spring.3mf</a></small></td><td>1</td><td>Printed flexure. Use PETG, and keep the paired flexure on the same print profile.</td></tr>
+<tr><td><strong>Compliant flexure</strong><small><a href="prints/spring1.3mf" download>spring1.3mf</a></small></td><td>1</td><td>Paired flexure for the other finger. Use the same PETG and print profile as <code>spring.3mf</code>.</td></tr>
+<tr><td><strong>Robotiq part 1</strong><small><a href="prints/robotiq1.3mf" download>robotiq1.3mf</a></small></td><td>1</td><td>Printed Robotiq-side part.</td></tr>
+<tr><td><strong>Robotiq part 2</strong><small><a href="prints/robotiq2.3mf" download>robotiq2.3mf</a></small></td><td>1</td><td>Printed Robotiq-side part.</td></tr>
+</tbody></table></div>
+</section>
+<section id="assembly">
+<div class="section-heading"><span class="section-number">02</span><div><p class="eyebrow">FINGERTIP ASSEMBLY</p><h2>Assemble the tactile fingertips</h2></div></div>
+<figure class="figure video-detail"><video controls playsinline preload="metadata" src="assets/fingertip-assembly.mp4?v=720p-550k" width="1280" height="720" aria-label="Assembly of the compliant tactile fingertip"></video><figcaption>Unaccelerated assembly of the compliant tactile fingertip.</figcaption></figure>
+<ol class="steps"><li><h3>Confirm the magnet layout</h3><p>Follow the matching CAD for pocket positions, magnet count, and polarity. Keep both fingers consistent with the reference sensing configuration. Confirm polarity before permanently securing the magnets.</p></li><li><h3>Mount the sensor board and flexure</h3><p>Keep the magnetometer board fixed to the base while the magnets move with the contact plate. Check that tightening does not bend the board or constrain the flexure. Route cables clear of moving parts.</p></li><li><h3>Attach the replaceable contact tip</h3><p>Use the fasteners specified by the design. Preserve the internal magnetic sensing stack when replacing a tip. Check the unloaded signal and elastic return after assembly and each replacement.</p></li><li><h3>Validate one finger, then assemble the pair</h3><p>Gently touch the tip and inspect all five chips. Signals should respond to contact and return to a stable unloaded baseline. Once both fingers pass, mount them on the gripper and secure the phone and cables.</p></li></ol>
+</section>
+<section id="calibration">
+<div class="section-heading"><span class="section-number">03</span><div><p class="eyebrow">GRIPPER CALIBRATION</p><h2>Calibrate the gripper aperture</h2></div></div>
+<p>In <strong>ArUco Gripper</strong>, use two measured jaw openings to calibrate the width.</p>
+<div class="spec-strip"><div><small>Marker dictionary</small><strong>DICT_4X4_50</strong></div><div><small>Marker IDs</small><strong>0 and 1</strong></div><div><small>Black outer edge</small><strong>16 mm</strong></div></div>
+<details><summary>Open PrintTac Capture</summary><div class="details-body">
+<p>Complete the <a href="https://github.com/pigwu/printtac-capture#quick-start" target="_blank" rel="noopener">desktop setup</a>, then run this from the repository root. Replace <code>PHONE_IP</code> with your iPhone's IP address.</p>
+<div id="monitor-setup" class="codeblock"><div class="code-head"><span>Open the monitor · Windows PowerShell</span><button class="copy" type="button">Copy</button></div><pre><code>.\.venv\Scripts\python.exe printtac.py monitor --phone-ip PHONE_IP</code></pre></div>
+<p class="subtle">On macOS, replace <code>.\.venv\Scripts\python.exe</code> with <code>./.venv/bin/python</code>.</p>
+</div></details>
+<ol class="steps">
+<li><h3>Check markers and depth</h3><p>Mount one marker on each jaw at similar height and depth, with camera X along the opening direction. Confirm both are visible in <strong>Live Monitor → 0.5× Ultra-wide (ArUco)</strong>. In <strong>ArUco Gripper</strong>, check the settings below, click <strong>Use Current Depth and Apply</strong>, and wait for <strong>Measuring each frame</strong>.</p>
+<figure class="figure"><a href="assets/aruco-marker-settings.png" target="_blank" rel="noopener" aria-label="Enlarge the ArUco marker settings screenshot"><img src="assets/aruco-marker-settings.png" alt="ArUco Marker Settings: dictionary, 16 mm marker size, IDs 0 and 1, and Use Current Depth and Apply." loading="lazy"></a><figcaption>Match the printed markers; update the depth for your mounting. Click to enlarge.</figcaption></figure></li>
+<li><h3>Measure and capture both endpoints</h3><p>Measure the minimum and maximum gaps between the inner contact surfaces with calipers. Enter them in <strong>Actual opening (caliper)</strong>, in mm. At the minimum opening, hold still for one second and click <strong>Capture Minimum</strong>; repeat at the maximum with <strong>Capture Maximum</strong>. Keep both markers visible.</p>
+<figure class="figure"><a href="assets/aruco-width-calibration.png" target="_blank" rel="noopener" aria-label="Enlarge the two-point width calibration screenshot"><img src="assets/aruco-width-calibration.png" alt="Quick Two-Point Calibration: measured minimum and maximum openings, capture buttons, and Finish: Save and Apply Calibration." loading="lazy"></a><figcaption>Example values shown—enter your own measured gaps. Click to enlarge.</figcaption></figure></li>
+<li><h3>Save and check</h3><p>Click <strong>Finish: Save and Apply Calibration</strong>. Compare <strong>Calibrated opening</strong> with caliper measurements at a few intermediate positions. Recalibrate after moving the markers, remounting the phone, or changing the contact tips.</p></li>
+</ol>
+<details><summary>Optional: Use repeated open/close cycles</summary><div class="details-body"><p>Enable <strong>Optional: Record open/close cycles for robust calibration</strong> and click <strong>Start Recording</strong>. Move between the measured endpoints for at least <strong>Minimum complete cycles</strong> (default: 5). Click <strong>Finish and Calculate</strong>, then <strong>Save and Apply</strong>.</p></div></details>
+</section>
+<footer><span><strong>PrintTac</strong> / Hardware Guide</span><a href="#overview">Back to top</a></footer>
+</main>
+</div>
+<div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>
