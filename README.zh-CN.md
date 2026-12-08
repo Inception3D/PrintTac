@@ -2,19 +2,21 @@
 
 ![PrintTac 多模态采集流程](docs/assets/printtac-capture.svg)
 
-# PrintTac Capture
+# PrintTac
 
-**以 iPhone 为中心的无线多模态示教采集工具。**
+**触觉 UMI 硬件与无线多模态示教采集。**
 
-手机本地记录视觉、位姿与触觉，电脑负责上传、回放和机器人学习数据集准备。
+搭建触觉夹爪，用 iPhone 本地记录视觉、位姿与触觉，再通过电脑回放并准备机器人学习数据集。
 
 [![iOS](https://img.shields.io/badge/iOS-17%2B-202F2C?style=flat-square)](docs/INSTALL_IPHONE_APP.md) [![Desktop](https://img.shields.io/badge/Desktop-Windows%20%7C%20macOS-202F2C?style=flat-square)](docs/SETUP.md) [![Output](https://img.shields.io/badge/Output-MP4%20%2B%20CSV%20%2B%20Zarr-E87346?style=flat-square)](docs/ZARR_EXPORT.md) [![License](https://img.shields.io/badge/License-MIT-799878?style=flat-square)](LICENSE)
 
-[项目主页](https://peppasaur.github.io/PrintTac/) · [English](README.md) · [快速开始](#快速开始) · [文档导航](#文档导航)
+[项目主页](https://peppasaur.github.io/PrintTac/) · [硬件指南](https://inception3d.github.io/PrintTac/) · [打印文件](guide/prints/) · [English](README.md) · [快速开始](#快速开始) · [文档导航](#文档导航)
 
 </div>
 
 ## 项目定位
+
+本仓库统一包含 [PrintTac 硬件指南](https://inception3d.github.io/PrintTac/)、[打印文件](guide/prints/)和 PrintTac Capture 采集软件。先按指南准备零件、组装并标定夹爪，再按下文安装软件和采集示教。
 
 PrintTac Capture 是 PrintTac 便携示教系统的数据采集软件。手持 UMI 风格夹爪结合 iPhone 和可选的 PrintTac 指尖，由手机记录相机视频、ARKit 相机位姿、左右两路磁传感器数据；电脑端负责接收上传、检查、回放、夹爪开合处理和 Zarr 导出。
 
@@ -26,11 +28,11 @@ PrintTac Capture 是 PrintTac 便携示教系统的数据采集软件。手持 U
 | ARKit 位姿与录制时间戳 | 视频、位姿和触觉回放 | 可选的相机到夹爪标定 |
 | 左右独立磁传感器日志 | 视频与网络传输诊断 | 对齐后导出 Zarr episode |
 
-[PrintTac 项目主页](https://peppasaur.github.io/PrintTac/)介绍触觉硬件与研究结果。本仓库对应采集与数据准备环节；硬件 CAD、传感器固件、力估计模型和策略训练、部署属于其他组件。
+[PrintTac 项目主页](https://peppasaur.github.io/PrintTac/)介绍研究结果。硬件指南与已提供的打印文件位于 `guide/`，手机和电脑端采集工具位于 `ios/` 与 `desktop/`；传感器固件、力估计模型和策略训练、部署属于其他组件。
 
 ## 快速开始
 
-Windows 可直接运行[当前发布版](https://github.com/pigwu/printtac-capture/releases/latest)中的 **PrintTac-Capture.exe**，用于监控、上传与回放，无需安装 Python。请放在可写目录，已有 `uploads/` 保留在 EXE 旁。下面是手机 App 构建与电脑端源码运行步骤。
+Windows 可直接运行[当前发布版](https://github.com/Inception3D/PrintTac/releases/latest)中的 **PrintTac-Capture.exe**，用于监控、上传与回放，无需安装 Python。请放在可写目录，已有 `uploads/` 保留在 EXE 旁。下面是手机 App 构建与电脑端源码运行步骤。
 
 ### 1. 准备手机 App
 
@@ -121,7 +123,7 @@ Windows 使用 `.\.venv\Scripts\python.exe printtac.py <工具>`，macOS 使用 
 ## 目录导航
 
 ```text
-printtac-capture/
+PrintTac/
 ├── printtac.py                 # 电脑端统一入口
 ├── ios/                        # iPhone 采集 App 与资源
 ├── desktop/                    # 接收、回放和数据处理
@@ -129,6 +131,7 @@ printtac-capture/
 ├── scripts/                    # 平台启动与打包脚本
 ├── tests/                      # 自动化回归测试
 ├── docs/                       # 安装、协议与使用说明
+├── guide/                      # 硬件指南网站与打印文件
 ├── project.yml                 # XcodeGen 工程定义
 └── requirements_visualizer.txt # 电脑端依赖
 ```
@@ -139,6 +142,7 @@ printtac-capture/
 
 | 开始使用 | 深入了解 |
 | --- | --- |
+| [硬件组装与标定](https://inception3d.github.io/PrintTac/) | [打印文件](guide/prints/) |
 | [电脑端安装与故障排查](docs/INSTALL_DESKTOP.md) | |
 | [iPhone 安装](docs/INSTALL_IPHONE_APP.md) | [系统架构](docs/ARCHITECTURE.md) |
 | [网络与传感器设置](docs/SETUP.md) | [通信与录制协议](docs/PROTOCOL.md) |

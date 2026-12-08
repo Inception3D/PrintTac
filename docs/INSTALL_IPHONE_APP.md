@@ -5,11 +5,11 @@ The app requires an ARKit-capable iPhone running iOS 17 or newer, and a Mac with
 ## Get the current repository
 
 ```bash
-git clone https://github.com/pigwu/printtac-capture.git
-cd printtac-capture
+git clone https://github.com/Inception3D/PrintTac.git
+cd PrintTac
 ```
 
-If you downloaded a ZIP, extract it and open Terminal in the directory containing `project.yml`. Its folder may be named `printtac-capture-main`. An existing checkout can keep its local directory name; use the current repository URL for its remote.
+If you downloaded a ZIP, extract it and open Terminal in the directory containing `project.yml`. Its folder may be named `PrintTac-main`. An existing checkout can keep its local directory name; use the current repository URL for its remote.
 
 ## Prepare Xcode
 

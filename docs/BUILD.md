@@ -59,7 +59,7 @@ Specs are stored in `build/specs/`, intermediate files in `build/pyinstaller/`, 
 
 ## Install a desktop application
 
-Download current assets from the repository's [Releases page](https://github.com/pigwu/printtac-capture/releases/latest), or copy the application you built locally. Use **PrintTac Capture** for the integrated monitor, upload receiver and replay workspace.
+Download current assets from the repository's [Releases page](https://github.com/Inception3D/PrintTac/releases/latest), or copy the application you built locally. Use **PrintTac Capture** for the integrated monitor, upload receiver and replay workspace.
 
 Release assets use hyphens, for example `PrintTac-Capture.exe`, while local build output uses the spaced filenames in the table. They contain the same application.
 

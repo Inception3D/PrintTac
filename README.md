@@ -2,19 +2,21 @@
 
 ![PrintTac Capture workflow](docs/assets/printtac-capture.svg)
 
-# PrintTac Capture
+# PrintTac
 
-**Untethered multimodal demonstration collection with an iPhone.**
+**Tactile UMI hardware and untethered multimodal demonstration collection.**
 
-Record vision, motion and tactile observations locally. Upload, replay and prepare datasets for robot learning.
+Build the tactile gripper, record vision, motion and touch on an iPhone, then replay and prepare datasets for robot learning.
 
 [![iOS](https://img.shields.io/badge/iOS-17%2B-202F2C?style=flat-square)](docs/INSTALL_IPHONE_APP.md) [![Desktop](https://img.shields.io/badge/Desktop-Windows%20%7C%20macOS-202F2C?style=flat-square)](docs/SETUP.md) [![Output](https://img.shields.io/badge/Output-MP4%20%2B%20CSV%20%2B%20Zarr-E87346?style=flat-square)](docs/ZARR_EXPORT.md) [![License](https://img.shields.io/badge/License-MIT-799878?style=flat-square)](LICENSE)
 
-[Project page](https://peppasaur.github.io/PrintTac/) · [简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Documentation](#documentation)
+[Project page](https://peppasaur.github.io/PrintTac/) · [Hardware guide](https://inception3d.github.io/PrintTac/) · [Printable parts](guide/prints/) · [简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Documentation](#documentation)
 
 </div>
 
 ## What this repository provides
+
+This repository brings together the [PrintTac hardware guide](https://inception3d.github.io/PrintTac/), [printable parts](guide/prints/), and PrintTac Capture software. Start with the guide for parts, assembly and gripper calibration, then follow the software setup below to collect demonstrations.
 
 PrintTac Capture is the data-collection software for the PrintTac portable demonstration workflow. A handheld UMI-style gripper combines an iPhone with optional PrintTac fingertips. The phone records camera video, ARKit camera pose and right/left magnetic sensor streams; a desktop workspace handles uploads, inspection, replay, gripper-aperture processing and Zarr export.
 
@@ -26,11 +28,11 @@ PrintTac Capture is the data-collection software for the PrintTac portable demon
 | ARKit pose and recording timestamps | Video, pose and tactile replay | Optional camera-to-gripper calibration |
 | Independent right/left magnetic logs | Stream and transport diagnostics | Aligned Zarr episode export |
 
-The [PrintTac project page](https://peppasaur.github.io/PrintTac/) introduces the tactile hardware and research results. This repository implements the capture and dataset-preparation workflow; hardware CAD, sensor firmware, force-estimation models and policy training/deployment are separate components.
+The [PrintTac project page](https://peppasaur.github.io/PrintTac/) introduces the research results. Hardware guidance and available printable parts are in `guide/`; phone and desktop collection tools are in `ios/` and `desktop/`. Sensor firmware, force-estimation models and policy training/deployment are separate components.
 
 ## Quick start
 
-On Windows, a current [release executable](https://github.com/pigwu/printtac-capture/releases/latest) can be run directly: choose **PrintTac-Capture.exe** for monitoring, uploads and replay. Use a writable folder and keep existing `uploads/` beside the executable. The source workflow below is for building the iPhone app and running tools with Python.
+On Windows, a current [release executable](https://github.com/Inception3D/PrintTac/releases/latest) can be run directly: choose **PrintTac-Capture.exe** for monitoring, uploads and replay. Use a writable folder and keep existing `uploads/` beside the executable. The source workflow below is for building the iPhone app and running tools with Python.
 
 ### 1. Prepare the phone
 
@@ -121,7 +123,7 @@ The shared entry point is `.\.venv\Scripts\python.exe printtac.py <tool>` on Win
 ## Repository map
 
 ```text
-printtac-capture/
+PrintTac/
 ├── printtac.py                 # shared desktop launcher
 ├── ios/                        # iPhone capture app and resources
 ├── desktop/                    # reception, replay and dataset processing
@@ -129,6 +131,7 @@ printtac-capture/
 ├── scripts/                    # platform launchers and executable builds
 ├── tests/                      # automated regression tests
 ├── docs/                       # setup, protocols and workflow guides
+├── guide/                      # hardware guide website and printable parts
 ├── project.yml                 # XcodeGen project definition
 └── requirements_visualizer.txt # desktop dependencies
 ```
@@ -139,6 +142,7 @@ Detailed module responsibilities are listed in the [module map](docs/REPOSITORY_
 
 | Start here | Reference |
 | --- | --- |
+| [Hardware assembly and calibration](https://inception3d.github.io/PrintTac/) | [Printable parts](guide/prints/) |
 | [Desktop installation and troubleshooting](docs/INSTALL_DESKTOP.md) | |
 | [iPhone installation](docs/INSTALL_IPHONE_APP.md) | [Architecture](docs/ARCHITECTURE.md) |
 | [Network and sensor setup](docs/SETUP.md) | [Packet and recording protocols](docs/PROTOCOL.md) |
